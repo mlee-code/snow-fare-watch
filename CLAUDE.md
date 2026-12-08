@@ -36,11 +36,12 @@ O `--dry-run` usa `data/prices-dryrun.db` e não envia alertas de preço.
 ## Job diário
 - Cron do usuário (horário de Brasília):
   `CRON_TZ=America/Sao_Paulo` e
-  `0 8 * * * /home/MLee/projects/snow-fare-watch/scripts/run_daily.sh >> /home/MLee/projects/snow-fare-watch/logs/cron.log 2>&1`
+  `0 11 * * * /home/MLee/projects/snow-fare-watch/scripts/run_daily.sh >> /home/MLee/projects/snow-fare-watch/logs/cron.log 2>&1`
+  (o cron do Ubuntu ignora `CRON_TZ` e usa o relógio do sistema em UTC: `0 11` = 08:00 em Brasília)
 - Ordem: coleta → alertas → relatório → export → commit (`chore: atualiza preços AAAA-MM-DD`) →
   `git pull --rebase` → `git push`. Se a coleta ou o export falharem, não publica e manda alerta de
   falha no Telegram.
 - Logs: `logs/run-AAAA-MM-DD.log` (30 dias) e `logs/cron.log`.
-- Mudar o horário: `crontab -e` e edite `0 8`. Desligar: remova a linha do `run_daily.sh` com
+- Mudar o horário: `crontab -e` e edite `0 11` (em UTC = Brasília + 3h). Desligar: remova a linha do `run_daily.sh` com
   `crontab -e`.
 - Alternativa: `.github/workflows/daily.yml` (manual por padrão; segredos nos GitHub Secrets).

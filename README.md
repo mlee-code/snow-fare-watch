@@ -92,13 +92,17 @@ exportação para `docs/data/` → commit e push**.
 
 ```
 CRON_TZ=America/Sao_Paulo
-0 8 * * * /home/MLee/projects/snow-fare-watch/scripts/run_daily.sh >> /home/MLee/projects/snow-fare-watch/logs/cron.log 2>&1
+0 11 * * * /home/MLee/projects/snow-fare-watch/scripts/run_daily.sh >> /home/MLee/projects/snow-fare-watch/logs/cron.log 2>&1
 ```
+
+O `cron` do Ubuntu ignora `CRON_TZ` e usa o relógio do sistema, que está em UTC. Por isso o horário
+está em UTC: `0 11` = 08:00 em Brasília, já que o Brasil não tem horário de verão. A linha `CRON_TZ`
+fica só como documentação (e passa a valer se a máquina usar `cronie`).
 
 - **Logs:** `logs/run-AAAA-MM-DD.log` (detalhado, guardado por 30 dias) e `logs/cron.log` (uma linha
   por execução).
 - **Rodar manualmente:** `scripts/run_daily.sh` (ou com `--dry-run`).
-- **Mudar o horário:** `crontab -e` e troque `0 8` (minuto e hora). Ex.: `30 6` = 06:30.
+- **Mudar o horário:** `crontab -e` e troque `0 11` (minuto e hora, **em UTC** = Brasília + 3h). Ex.: `30 9` = 06:30 em Brasília.
 - **Desligar:** `crontab -e` e apague (ou comente com `#`) a linha do `run_daily.sh`.
 
 Se a máquina estiver desligada às 08:00, o job daquele dia não roda; ele volta no dia seguinte.
