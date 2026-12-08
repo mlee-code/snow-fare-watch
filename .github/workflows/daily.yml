@@ -1,0 +1,63 @@
+# Alternativa à VPS: roda o job diário no GitHub Actions.
+# Por padrão só roda manualmente (workflow_dispatch) para não duplicar com o cron da VPS.
+# Para usar no lugar da VPS: descomente o bloco "schedule" e remova a linha do crontab.
+# Segredos em Settings → Secrets and variables → Actions:
+#   TRAVELPAYOUTS_TOKEN, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+name: daily
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Usar dados de exemplo (dry-run)"
+        type: boolean
+        default: true
+  # schedule:
+  #   - cron: "0 11 * * *"   # 08:00 em Brasília (o GitHub usa UTC)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: |
+          python -m venv .venv
+          .venv/bin/pip install -q -r requirements.txt
+
+      # o histórico (SQLite) não vai para o git; o cache do Actions o mantém entre execuções
+      - uses: actions/cache@v4
+        with:
+          path: data/*.db
+          key: prices-db-${{ github.run_id }}
+          restore-keys: prices-db-
+
+      - name: Executa o job diário
+        env:
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            scripts/run_daily.sh --dry-run
+          else
+            scripts/run_daily.sh
+          fi
+
+      - name: Log da execução
+        if: always()
+        run: cat logs/run-*.log || true
