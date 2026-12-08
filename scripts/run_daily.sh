@@ -15,6 +15,7 @@ cd "$REPO"
 export PATH="/usr/local/bin:/usr/bin:/bin:${PATH:-}"
 export PYTHONPATH="$REPO/src"
 export GIT_TERMINAL_PROMPT=0
+export TZ=America/Sao_Paulo   # logs e datas no horário de Brasília
 TODAY="$(TZ=America/Sao_Paulo date +%F)"
 
 DRY_RUN=""
