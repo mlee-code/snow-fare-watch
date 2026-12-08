@@ -1,0 +1,574 @@
+{
+ "generated_at": "2026-12-07T22:02:22-03:00",
+ "query_date": "2026-12-07",
+ "mode": "dry-run",
+ "provider": "mock",
+ "origin": "GYN",
+ "currency": "BRL",
+ "target_price": 2500.0,
+ "trip_length_days": [
+  7,
+  14
+ ],
+ "adults": 1,
+ "max_stops": 2,
+ "travel_from": "2026-12-15",
+ "travel_to": "2027-09-30",
+ "best": {
+  "iata": "USH",
+  "city": "Ushuaia",
+  "country_name": "Argentina",
+  "region": "Cerro Castor",
+  "price": 2595.0,
+  "depart_date": "2027-06-05",
+  "return_date": "2027-06-19",
+  "airline": "AC",
+  "stops": 2,
+  "link": ""
+ },
+ "destinations": [
+  {
+   "iata": "USH",
+   "city": "Ushuaia",
+   "country": "AR",
+   "country_name": "Argentina",
+   "region": "Cerro Castor",
+   "hemisphere": "S",
+   "snow_months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "snow_score": 4,
+   "snow_note": "Neve seca e temporada longa; cidade coberta de neve no inverno.",
+   "lat": -54.84,
+   "lon": -68.3,
+   "current": {
+    "price": 2595.0,
+    "depart_date": "2027-06-05",
+    "return_date": "2027-06-19",
+    "airline": "AC",
+    "stops": 2,
+    "link": ""
+   },
+   "by_month": {
+    "2027-06": {
+     "price": 2595.0,
+     "depart_date": "2027-06-05",
+     "return_date": "2027-06-19",
+     "airline": "AC",
+     "stops": 2,
+     "link": ""
+    },
+    "2027-09": {
+     "price": 2600.0,
+     "depart_date": "2027-09-08",
+     "return_date": "2027-09-19",
+     "airline": "AD",
+     "stops": 2,
+     "link": ""
+    },
+    "2027-08": {
+     "price": 2809.0,
+     "depart_date": "2027-08-31",
+     "return_date": "2027-09-09",
+     "airline": "DL",
+     "stops": 1,
+     "link": ""
+    },
+    "2027-07": {
+     "price": 3071.0,
+     "depart_date": "2027-07-04",
+     "return_date": "2027-07-13",
+     "airline": "AC",
+     "stops": 0,
+     "link": ""
+    }
+   },
+   "stats": {
+    "min": 2368.0,
+    "avg": 2626.29,
+    "max": 2933.0,
+    "days": 31,
+    "first_day": "2026-11-07"
+   },
+   "trend_7d_pct": -5.5,
+   "is_historic_low": false
+  },
+  {
+   "iata": "BRC",
+   "city": "Bariloche",
+   "country": "AR",
+   "country_name": "Argentina",
+   "region": "Cerro Catedral",
+   "hemisphere": "S",
+   "snow_months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "snow_score": 5,
+   "snow_note": "Maior estação da América do Sul, a 20 min da cidade.",
+   "lat": -41.15,
+   "lon": -71.16,
+   "current": {
+    "price": 2675.0,
+    "depart_date": "2027-09-26",
+    "return_date": "2027-10-06",
+    "airline": "UA",
+    "stops": 0,
+    "link": ""
+   },
+   "by_month": {
+    "2027-09": {
+     "price": 2675.0,
+     "depart_date": "2027-09-26",
+     "return_date": "2027-10-06",
+     "airline": "UA",
+     "stops": 0,
+     "link": ""
+    },
+    "2027-06": {
+     "price": 3018.0,
+     "depart_date": "2027-06-10",
+     "return_date": "2027-06-17",
+     "airline": "LA",
+     "stops": 1,
+     "link": ""
+    },
+    "2027-08": {
+     "price": 3052.0,
+     "depart_date": "2027-08-31",
+     "return_date": "2027-09-12",
+     "airline": "AA",
+     "stops": 0,
+     "link": ""
+    },
+    "2027-07": {
+     "price": 3349.0,
+     "depart_date": "2027-07-25",
+     "return_date": "2027-08-08",
+     "airline": "AC",
+     "stops": 2,
+     "link": ""
+    }
+   },
+   "stats": {
+    "min": 2317.0,
+    "avg": 2565.03,
+    "max": 2877.0,
+    "days": 31,
+    "first_day": "2026-11-07"
+   },
+   "trend_7d_pct": 0.3,
+   "is_historic_low": false
+  },
+  {
+   "iata": "MDZ",
+   "city": "Mendoza",
+   "country": "AR",
+   "country_name": "Argentina",
+   "region": "Penitentes / Los Puquios (Las Leñas a ~6h)",
+   "hemisphere": "S",
+   "snow_months": [
+    7,
+    8,
+    9
+   ],
+   "snow_score": 4,
+   "snow_note": "Neve na alta montanha; a cidade em si não neva.",
+   "lat": -32.83,
+   "lon": -68.79,
+   "current": {
+    "price": 2818.0,
+    "depart_date": "2027-08-24",
+    "return_date": "2027-09-04",
+    "airline": "AR",
+    "stops": 0,
+    "link": ""
+   },
+   "by_month": {
+    "2027-08": {
+     "price": 2818.0,
+     "depart_date": "2027-08-24",
+     "return_date": "2027-09-04",
+     "airline": "AR",
+     "stops": 0,
+     "link": ""
+    },
+    "2027-09": {
+     "price": 2846.0,
+     "depart_date": "2027-09-02",
+     "return_date": "2027-09-12",
+     "airline": "CM",
+     "stops": 1,
+     "link": ""
+    },
+    "2027-07": {
+     "price": 3463.0,
+     "depart_date": "2027-07-30",
+     "return_date": "2027-08-08",
+     "airline": "AA",
+     "stops": 0,
+     "link": ""
+    }
+   },
+   "stats": {
+    "min": 2453.0,
+    "avg": 2731.06,
+    "max": 3138.0,
+    "days": 31,
+    "first_day": "2026-11-07"
+   },
+   "trend_7d_pct": -0.6,
+   "is_historic_low": false
+  },
+  {
+   "iata": "SCL",
+   "city": "Santiago",
+   "country": "CL",
+   "country_name": "Chile",
+   "region": "Valle Nevado / La Parva / El Colorado",
+   "hemisphere": "S",
+   "snow_months": [
+    6,
+    7,
+    8,
+    9
+   ],
+   "snow_score": 5,
+   "snow_note": "Estações a ~1h30 da cidade, entre 2.800 e 3.600 m. Julho e agosto são os meses mais garantidos.",
+   "lat": -33.39,
+   "lon": -70.79,
+   "current": {
+    "price": 2839.0,
+    "depart_date": "2027-09-27",
+    "return_date": "2027-10-07",
+    "airline": "AA",
+    "stops": 2,
+    "link": ""
+   },
+   "by_month": {
+    "2027-09": {
+     "price": 2839.0,
+     "depart_date": "2027-09-27",
+     "return_date": "2027-10-07",
+     "airline": "AA",
+     "stops": 2,
+     "link": ""
+    },
+    "2027-08": {
+     "price": 2958.0,
+     "depart_date": "2027-08-14",
+     "return_date": "2027-08-28",
+     "airline": "AR",
+     "stops": 1,
+     "link": ""
+    },
+    "2027-06": {
+     "price": 3087.0,
+     "depart_date": "2027-06-12",
+     "return_date": "2027-06-19",
+     "airline": "AR",
+     "stops": 0,
+     "link": ""
+    },
+    "2027-07": {
+     "price": 3434.0,
+     "depart_date": "2027-07-30",
+     "return_date": "2027-08-08",
+     "airline": "AA",
+     "stops": 1,
+     "link": ""
+    }
+   },
+   "stats": {
+    "min": 2435.0,
+    "avg": 2668.32,
+    "max": 2965.0,
+    "days": 31,
+    "first_day": "2026-11-07"
+   },
+   "trend_7d_pct": 1.7,
+   "is_historic_low": false
+  },
+  {
+   "iata": "YYC",
+   "city": "Calgary",
+   "country": "CA",
+   "country_name": "Canadá",
+   "region": "Banff / Lake Louise",
+   "hemisphere": "N",
+   "snow_months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "snow_score": 5,
+   "snow_note": "Rochosas canadenses, lagos congelados e frio intenso.",
+   "lat": 51.13,
+   "lon": -114.01,
+   "current": {
+    "price": 4067.0,
+    "depart_date": "2027-02-13",
+    "return_date": "2027-02-24",
+    "airline": "AR",
+    "stops": 0,
+    "link": ""
+   },
+   "by_month": {
+    "2027-02": {
+     "price": 4067.0,
+     "depart_date": "2027-02-13",
+     "return_date": "2027-02-24",
+     "airline": "AR",
+     "stops": 0,
+     "link": ""
+    },
+    "2027-03": {
+     "price": 4468.0,
+     "depart_date": "2027-03-06",
+     "return_date": "2027-03-15",
+     "airline": "G3",
+     "stops": 1,
+     "link": ""
+    },
+    "2027-01": {
+     "price": 4900.0,
+     "depart_date": "2027-01-05",
+     "return_date": "2027-01-16",
+     "airline": "AD",
+     "stops": 1,
+     "link": ""
+    },
+    "2026-12": {
+     "price": 6557.0,
+     "depart_date": "2026-12-27",
+     "return_date": "2027-01-09",
+     "airline": "CM",
+     "stops": 2,
+     "link": ""
+    }
+   },
+   "stats": {
+    "min": 3787.0,
+    "avg": 4223.1,
+    "max": 4944.0,
+    "days": 31,
+    "first_day": "2026-11-07"
+   },
+   "trend_7d_pct": -9.2,
+   "is_historic_low": false
+  },
+  {
+   "iata": "SLC",
+   "city": "Salt Lake City",
+   "country": "US",
+   "country_name": "Estados Unidos",
+   "region": "Park City / Alta / Snowbird",
+   "hemisphere": "N",
+   "snow_months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "snow_score": 5,
+   "snow_note": "Neve muito seca, estações a menos de 1h do aeroporto.",
+   "lat": 40.79,
+   "lon": -111.98,
+   "current": {
+    "price": 4208.0,
+    "depart_date": "2027-03-27",
+    "return_date": "2027-04-05",
+    "airline": "AR",
+    "stops": 1,
+    "link": ""
+   },
+   "by_month": {
+    "2027-03": {
+     "price": 4208.0,
+     "depart_date": "2027-03-27",
+     "return_date": "2027-04-05",
+     "airline": "AR",
+     "stops": 1,
+     "link": ""
+    },
+    "2027-02": {
+     "price": 4277.0,
+     "depart_date": "2027-02-20",
+     "return_date": "2027-02-28",
+     "airline": "LA",
+     "stops": 0,
+     "link": ""
+    },
+    "2027-01": {
+     "price": 4617.0,
+     "depart_date": "2027-01-31",
+     "return_date": "2027-02-08",
+     "airline": "CM",
+     "stops": 0,
+     "link": ""
+    },
+    "2026-12": {
+     "price": 4909.0,
+     "depart_date": "2026-12-28",
+     "return_date": "2027-01-08",
+     "airline": "AA",
+     "stops": 0,
+     "link": ""
+    }
+   },
+   "stats": {
+    "min": 3797.0,
+    "avg": 4231.55,
+    "max": 4750.0,
+    "days": 31,
+    "first_day": "2026-11-07"
+   },
+   "trend_7d_pct": 5.7,
+   "is_historic_low": false
+  },
+  {
+   "iata": "YVR",
+   "city": "Vancouver",
+   "country": "CA",
+   "country_name": "Canadá",
+   "region": "Whistler Blackcomb",
+   "hemisphere": "N",
+   "snow_months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "snow_score": 5,
+   "snow_note": "Uma das maiores estações do mundo, a ~2h da cidade.",
+   "lat": 49.19,
+   "lon": -123.18,
+   "current": {
+    "price": 5748.0,
+    "depart_date": "2027-03-07",
+    "return_date": "2027-03-18",
+    "airline": "AD",
+    "stops": 2,
+    "link": ""
+   },
+   "by_month": {
+    "2027-03": {
+     "price": 5748.0,
+     "depart_date": "2027-03-07",
+     "return_date": "2027-03-18",
+     "airline": "AD",
+     "stops": 2,
+     "link": ""
+    },
+    "2027-02": {
+     "price": 5987.0,
+     "depart_date": "2027-02-18",
+     "return_date": "2027-03-02",
+     "airline": "LA",
+     "stops": 2,
+     "link": ""
+    },
+    "2026-12": {
+     "price": 7374.0,
+     "depart_date": "2026-12-17",
+     "return_date": "2026-12-31",
+     "airline": "DL",
+     "stops": 0,
+     "link": ""
+    },
+    "2027-01": {
+     "price": 8480.0,
+     "depart_date": "2027-01-08",
+     "return_date": "2027-01-18",
+     "airline": "G3",
+     "stops": 1,
+     "link": ""
+    }
+   },
+   "stats": {
+    "min": 4737.0,
+    "avg": 5266.77,
+    "max": 5844.0,
+    "days": 31,
+    "first_day": "2026-11-07"
+   },
+   "trend_7d_pct": 5.2,
+   "is_historic_low": false
+  },
+  {
+   "iata": "DEN",
+   "city": "Denver",
+   "country": "US",
+   "country_name": "Estados Unidos",
+   "region": "Vail / Breckenridge / Keystone",
+   "hemisphere": "N",
+   "snow_months": [
+    12,
+    1,
+    2,
+    3
+   ],
+   "snow_score": 5,
+   "snow_note": "Várias estações grandes a 1h30-2h do aeroporto.",
+   "lat": 39.86,
+   "lon": -104.67,
+   "current": {
+    "price": 5868.0,
+    "depart_date": "2027-03-16",
+    "return_date": "2027-03-30",
+    "airline": "DL",
+    "stops": 2,
+    "link": ""
+   },
+   "by_month": {
+    "2027-03": {
+     "price": 5868.0,
+     "depart_date": "2027-03-16",
+     "return_date": "2027-03-30",
+     "airline": "DL",
+     "stops": 2,
+     "link": ""
+    },
+    "2027-02": {
+     "price": 6268.0,
+     "depart_date": "2027-02-26",
+     "return_date": "2027-03-09",
+     "airline": "AA",
+     "stops": 0,
+     "link": ""
+    },
+    "2027-01": {
+     "price": 7042.0,
+     "depart_date": "2027-01-17",
+     "return_date": "2027-01-30",
+     "airline": "UA",
+     "stops": 1,
+     "link": ""
+    },
+    "2026-12": {
+     "price": 8472.0,
+     "depart_date": "2026-12-25",
+     "return_date": "2027-01-05",
+     "airline": "AA",
+     "stops": 1,
+     "link": ""
+    }
+   },
+   "stats": {
+    "min": 5004.0,
+    "avg": 5534.35,
+    "max": 6073.0,
+    "days": 31,
+    "first_day": "2026-11-07"
+   },
+   "trend_7d_pct": 8.2,
+   "is_historic_low": false
+  }
+ ]
+}
