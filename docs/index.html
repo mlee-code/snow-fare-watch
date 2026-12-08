@@ -3,15 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>snow-fare-watch</title>
-<style>
-  body{font-family:system-ui,-apple-system,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;color:#1d2a36;line-height:1.5}
-  h1{font-size:1.6rem;margin-bottom:.25rem}
-  p{color:#4a5b6b}
-</style>
+<title>snow-fare-watch · passagens baratas para ver neve</title>
+<meta name="description" content="Monitor diário de passagens baratas para destinos de neve.">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<h1>❄️ snow-fare-watch</h1>
-<p>Monitor de passagens baratas para destinos de neve. Página em construção: os dados aparecem aqui assim que a coleta diária começar.</p>
+<header class="top">
+  <div class="wrap">
+    <h1>❄️ snow-fare-watch</h1>
+    <p class="sub">Passagens de ida e volta saindo de <strong id="origin">…</strong> para destinos de neve.
+      <span id="updated" class="muted">Carregando…</span></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="demo" class="banner" hidden>Dados de exemplo (modo dry-run). Os preços reais aparecem quando a coleta com a API estiver configurada.</div>
+  <div id="error" class="banner error" hidden></div>
+
+  <section class="hero card" aria-live="polite">
+    <div class="hero-label">Melhor preço agora</div>
+    <div class="hero-price" id="hero-price">—</div>
+    <div class="hero-dest" id="hero-dest"></div>
+    <div class="hero-meta muted" id="hero-meta"></div>
+    <a id="hero-link" class="btn" target="_blank" rel="noopener" hidden>Ver passagem</a>
+  </section>
+
+  <section class="filters" aria-label="Filtros">
+    <label>País
+      <select id="f-country"><option value="">Todos</option></select>
+    </label>
+    <label>Mês de ida
+      <select id="f-month"><option value="">Todos</option></select>
+    </label>
+    <span class="muted small" id="f-info"></span>
+  </section>
+
+  <section class="card">
+    <h2>Ranking de destinos</h2>
+    <div class="table-wrap">
+      <table id="ranking">
+        <thead><tr>
+          <th>#</th><th>Destino</th><th class="num">Preço</th><th>Datas</th>
+          <th class="hide-sm">Cia · escalas</th><th class="num hide-sm">7 dias</th><th class="hide-sm">Neve</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="muted small" id="rank-note"></p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Flutuação do preço</h2>
+      <p class="muted small">Menor preço de cada dia: faixa do mínimo ao máximo, ponto = média.</p>
+      <div class="chart"><canvas id="c-fluct" aria-label="Flutuação do preço por destino"></canvas></div>
+    </section>
+    <section class="card">
+      <h2>Melhor mês para viajar</h2>
+      <p class="muted small">Menor preço atual por mês de ida.</p>
+      <div class="chart"><canvas id="c-month" aria-label="Menor preço por mês de ida"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Evolução do menor preço</h2>
+    <p class="muted small">Menor preço encontrado em cada dia de consulta. Linha tracejada = preço-alvo.</p>
+    <div class="chart tall"><canvas id="c-evol" aria-label="Evolução do menor preço por destino"></canvas></div>
+  </section>
+
+  <section class="card">
+    <h2>Onde fica cada destino</h2>
+    <div id="map" role="region" aria-label="Mapa dos destinos"></div>
+  </section>
+
+  <footer class="muted small" id="footer"></footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
