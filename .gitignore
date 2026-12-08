@@ -1,4 +1,23 @@
+# Segredos
 .env
+.env.*
+!.env.example
+
+# Dados locais (histórico completo, cache, lock)
 *.db
+*.db-journal
+data/cache/
+data/*.lock
+
+# Relatórios gerados localmente
+reports/*
+!reports/.gitkeep
+
+# Logs
+logs/
+
+# Python
 __pycache__/
+.venv/
+.pytest_cache/
 node_modules/
